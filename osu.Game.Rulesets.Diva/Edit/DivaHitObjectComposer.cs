@@ -8,13 +8,18 @@ using osu.Framework.Allocation;
 using osu.Framework.Bindables;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Sprites;
+using osu.Framework.Graphics.Textures;
+using osu.Framework.IO.Stores;
+using osu.Framework.Platform;
 using osu.Framework.Testing;
 using osu.Game.Beatmaps;
 using osu.Game.Graphics;
 using osu.Game.Graphics.UserInterface;
 using osu.Game.Rulesets.Diva.Beatmaps;
 using osu.Game.Rulesets.Diva.Beatmaps.DivaFormat;
+using osu.Game.Rulesets.Diva.Configuration;
 using osu.Game.Rulesets.Diva.Edit.Tools;
+using osu.Game.Rulesets.Diva.Graphics;
 using osu.Game.Rulesets.Diva.Localization;
 using osu.Game.Rulesets.Diva.Objects;
 using osu.Game.Rulesets.Edit;
@@ -62,6 +67,8 @@ namespace osu.Game.Rulesets.Diva.Edit
         private readonly Dictionary<DivaAction, Bindable<TernaryState>> actionStates = new Dictionary<DivaAction, Bindable<TernaryState>>();
 
         private RectangularPositionSnapGrid? positionSnapGrid;
+        private DivaSkinTextureStore? skinTextureStore;
+        private DivaTextureFallbackStore? fallbackTextureStore;
 
         public DivaAction CurrentAction { get; private set; } = DivaAction.Circle;
 
@@ -114,6 +121,24 @@ namespace osu.Game.Rulesets.Diva.Edit
 
         protected override DrawableRuleset<DivaHitObject> CreateDrawableRuleset(Ruleset ruleset, IBeatmap beatmap, IReadOnlyList<Mod> mods)
             => new DrawableDivaEditorRuleset((DivaRuleset)ruleset, beatmap, mods);
+
+        protected override IReadOnlyDependencyContainer CreateChildDependencies(IReadOnlyDependencyContainer parent)
+        {
+            var baseDependencies = base.CreateChildDependencies(parent);
+            var dependencies = new DependencyContainer(baseDependencies);
+            var host = parent.Get<GameHost>();
+
+            var rulesetTextureLoader = host.CreateTextureLoaderStore(
+                new NamespacedResourceStore<byte[]>(Ruleset.CreateResourceStore(), "Textures"));
+            var rulesetTextures = new TextureStore(host.Renderer, rulesetTextureLoader);
+            fallbackTextureStore = new DivaTextureFallbackStore(host.Renderer, rulesetTextures, parent.Get<TextureStore>());
+            skinTextureStore = DivaSkinTextureStore.CreateForStorage(host, parent.Get<Storage>(), fallbackTextureStore);
+
+            var skinDependencies = new DependencyContainer(dependencies);
+            skinDependencies.CacheAs<DivaSkinTextureStore>(skinTextureStore);
+            skinDependencies.CacheAs<TextureStore>(skinTextureStore);
+            return skinDependencies;
+        }
 
         protected override ComposeBlueprintContainer CreateBlueprintContainer()
             => new DivaBlueprintContainer(this);
@@ -340,6 +365,17 @@ namespace osu.Game.Rulesets.Diva.Edit
                 return;
 
             PlayfieldContentContainer.Scale = new Vector2((float)Math.Pow(10, PlayfieldZoom.Value));
+        }
+
+        protected override void Dispose(bool isDisposing)
+        {
+            base.Dispose(isDisposing);
+
+            if (!isDisposing)
+                return;
+
+            skinTextureStore?.Dispose();
+            fallbackTextureStore?.Dispose();
         }
 
         public Vector2 ComputeDefaultApproach(Vector2 position, double time)

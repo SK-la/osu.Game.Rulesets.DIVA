@@ -182,13 +182,13 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables
                 Anchor = Anchor.Centre,
                 Origin = Anchor.Centre,
                 RelativeSizeAxes = Axes.Both,
-                Texture = textures.Get($"{textureLocation}{textureAction}Stat"),
+                Texture = textures.Get(DivaSkinTextureTemplate.INSTANCE.NoteStat(textureLocation, textureAction)),
                 Depth = 2,
             };
             AddInternal(StatSprite);
 
-            ApproachPiece.Texture = textures.Get($"{textureLocation}{textureAction}Move");
-            ApproachHand.Texture = textures.Get("hand");
+            ApproachPiece.Texture = textures.Get(DivaSkinTextureTemplate.INSTANCE.NoteMove(textureLocation, textureAction));
+            ApproachHand.Texture = textures.Get(DivaSkinTextureTemplate.INSTANCE.Hand);
 
             if (UseApproachTrail)
             {
@@ -214,14 +214,7 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables
         ///     and still say Circle/Square/Triangle/Cross (= Right/Left/Up/Down).
         /// </summary>
         protected virtual string GetTextureLocation()
-        {
-            string xb = UseXb.Value ? "XB/" : "";
-
-            if (IsDirectionAction(ValidAction))
-                return "Doubles/" + xb;
-
-            return xb;
-        }
+            => DivaSkinTextureTemplate.INSTANCE.NoteDirectory(IsDirectionAction(ValidAction), UseXb.Value);
 
         /// <summary>
         ///     Filename stem under <c>Doubles/</c>: Right→Circle, Left→Square, Down→Cross, Up→Triangle.

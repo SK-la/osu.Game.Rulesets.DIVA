@@ -2,6 +2,7 @@
 // See the LICENCE file in the repository root for full licence text.
 
 using osu.Game.Rulesets.Diva.Beatmaps.DivaFormat;
+using osu.Game.Rulesets.Diva.Graphics;
 using osu.Game.Rulesets.Diva.Objects.Drawables;
 
 namespace osu.Game.Rulesets.Diva.Edit
@@ -24,10 +25,10 @@ namespace osu.Game.Rulesets.Diva.Edit
         };
 
         public static string TexturePrefix(DivaAction action)
-            => IsDirectionAction(action) ? "Doubles/" : string.Empty;
+            => DivaSkinTextureTemplate.INSTANCE.NoteDirectory(IsDirectionAction(action), useXbox: false);
 
         public static string StatTextureName(DivaAction action)
-            => $"{TexturePrefix(action)}{TextureStem(action)}Stat";
+            => DivaSkinTextureTemplate.INSTANCE.NoteStat(TexturePrefix(action), TextureStem(action));
 
         public static float NoteSize => DrawableDivaHitObject.BASE_SIZE;
 

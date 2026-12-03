@@ -33,6 +33,10 @@ Do **not** copy both variants in at once — 两者程序集名相同，会各�
 
 代码中以 `DIVA_EZ2LAZER` 符号区分（非 `*Lazer` 配置定义），相关分支见 `DivaExternalLibrarySynchronizer`、`DivaSettingsSubsection` 等。
 
+## DIVA Skin Resources
+
+See the [DIVA custom skin guide](docs/DIVA-CUSTOM-SKIN.md) for the supported filenames and folder layout.
+
 ## Build
 
 ### Dependencies

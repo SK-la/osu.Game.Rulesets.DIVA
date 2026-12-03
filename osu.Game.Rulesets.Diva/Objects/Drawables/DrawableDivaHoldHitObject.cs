@@ -69,7 +69,7 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables
                 Anchor = Anchor.Centre,
                 Origin = Anchor.Centre,
                 StartPos = HitObject.ApproachPieceOriginPosition,
-                Texture = textures.Get($"{GetTextureLocation()}{GetTextureAction()}Move"),
+                Texture = textures.Get(DivaSkinTextureTemplate.INSTANCE.NoteMove(GetTextureLocation(), GetTextureAction())),
             };
             AddInternal(tailPiece);
 

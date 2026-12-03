@@ -1,0 +1,38 @@
+{
+  "notes": {
+    "faceDirectory": "",
+    "faceXboxDirectory": "XB/",
+    "directionDirectory": "Doubles/",
+    "directionXboxDirectory": "Doubles/XB/",
+    "actionNames": [
+      "Circle",
+      "Square",
+      "Cross",
+      "Triangle"
+    ],
+    "statNameFormat": "{0}{1}Stat",
+    "moveNameFormat": "{0}{1}Move"
+  },
+  "hand": "hand",
+  "hitExplosion": {
+    "normal": {
+      "nameFormat": "HitExplosion/hit-normal-{0}",
+      "frameCount": 9
+    },
+    "great": {
+      "nameFormat": "HitExplosion/hit-great-{0}",
+      "frameCount": 9
+    },
+    "perfect": {
+      "nameFormat": "HitExplosion/hit-perfect-{0}",
+      "frameCount": 10
+    }
+  },
+  "projectDiva": {
+    "flame": "ProjectDiva/flame",
+    "particleStar": "ProjectDiva/particle_star",
+    "particle5Star": "ProjectDiva/particle_5star",
+    "particleStar2": "ProjectDiva/particle_star2",
+    "block": "ProjectDiva/block"
+  }
+}

@@ -21,12 +21,6 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables
     /// </summary>
     public partial class DefaultHitExplosion : PoolableDrawable, IHitExplosion
     {
-        private const string normal_base_path = "HitExplosion/hit-normal";
-        private const string great_base_path = "HitExplosion/hit-great";
-        private const string perfect_base_path = "HitExplosion/hit-perfect";
-        private const int normal_frame_count = 9;
-        private const int great_frame_count = 9;
-        private const int perfect_frame_count = 10;
         private const double min_frame_duration = 1000.0 / 30.0;
 
         private TextureAnimation normalAnimation = null!;
@@ -50,9 +44,9 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables
 
             hitExplosionAlpha = (float)(config?.Get<double>(DivaRulesetSettings.HitExplosionAlpha) ?? 1.0);
 
-            normalAnimation = createAnimation(textures, normal_base_path, normal_frame_count, 0);
-            greatAnimation = createAnimation(textures, great_base_path, great_frame_count, 1, defaultAlpha: 0);
-            perfectAnimation = createAnimation(textures, perfect_base_path, perfect_frame_count, 2, defaultAlpha: 0);
+            normalAnimation = createAnimation(textures, DivaHitExplosionLayer.Normal, 0);
+            greatAnimation = createAnimation(textures, DivaHitExplosionLayer.Great, 1, defaultAlpha: 0);
+            perfectAnimation = createAnimation(textures, DivaHitExplosionLayer.Perfect, 2, defaultAlpha: 0);
 
             flameSprite = new Sprite
             {
@@ -74,14 +68,15 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables
             });
         }
 
-        private TextureAnimation createAnimation(TextureStore textures, string basePath, int frameCount, int depth, double defaultAlpha = 1)
+        private TextureAnimation createAnimation(TextureStore textures, DivaHitExplosionLayer layer, int depth, double defaultAlpha = 1)
         {
             var animation = new TextureAnimation();
             var frames = new List<Texture>();
+            var template = DivaSkinTextureTemplate.INSTANCE;
 
-            for (int i = 0; i < frameCount; i++)
+            for (int i = 0; i < template.HitExplosionFrameCount(layer); i++)
             {
-                var texture = textures.Get($"{basePath}-{i}");
+                var texture = textures.Get(template.HitExplosionFrame(layer, i));
 
                 if (texture != null)
                     frames.Add(texture);
@@ -142,7 +137,7 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables
                 flameSprite.Alpha = hitExplosionAlpha * 0.85f;
                 flameSprite.Scale = new Vector2(0.4f);
                 flameSprite.ScaleTo(1.6f, 280, Easing.OutQuad)
-                          .FadeOut(280);
+                           .FadeOut(280);
             }
 
             switch (judgementResult!.Type)

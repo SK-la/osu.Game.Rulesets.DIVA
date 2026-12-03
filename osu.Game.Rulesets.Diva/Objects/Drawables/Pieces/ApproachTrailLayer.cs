@@ -34,8 +34,8 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables.Pieces
         private void load(TextureStore textures)
         {
             starTexture = DivaProjectDivaAtlas.GetParticleStar(textures)
-                          ?? textures.Get(DivaProjectDivaAtlas.PARTICLE_5STAR)
-                          ?? textures.Get(DivaProjectDivaAtlas.PARTICLE_STAR2);
+                          ?? textures.Get(DivaSkinTextureTemplate.INSTANCE.Particle5Star)
+                          ?? textures.Get(DivaSkinTextureTemplate.INSTANCE.ParticleStar2);
             blockTexture = DivaProjectDivaAtlas.GetBlock(textures);
         }
 

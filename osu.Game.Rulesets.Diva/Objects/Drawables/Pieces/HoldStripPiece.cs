@@ -123,7 +123,7 @@ namespace osu.Game.Rulesets.Diva.Objects.Drawables.Pieces
         [BackgroundDependencyLoader]
         private void load(TextureStore textures)
         {
-            starTexture = DivaProjectDivaAtlas.GetParticleStar(textures) ?? textures.Get(DivaProjectDivaAtlas.PARTICLE_5STAR);
+            starTexture = DivaProjectDivaAtlas.GetParticleStar(textures) ?? textures.Get(DivaSkinTextureTemplate.INSTANCE.Particle5Star);
 
             InternalChildren =
             [
