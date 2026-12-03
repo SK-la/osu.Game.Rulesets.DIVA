@@ -5,9 +5,10 @@ using System;
 using System.Collections.Generic;
 using osu.Framework.Allocation;
 using osu.Framework.Graphics;
-using osu.Framework.Graphics.Rendering;
 using osu.Framework.Graphics.Sprites;
 using osu.Framework.Graphics.Textures;
+using osu.Framework.IO.Stores;
+using osu.Framework.Platform;
 using osu.Framework.Input.Bindings;
 using osu.Framework.Localisation;
 using osu.Game.Beatmaps;
@@ -267,6 +268,8 @@ namespace osu.Game.Rulesets.Diva
         public partial class DivaRulesetIcon : Sprite
         {
             private readonly Ruleset ruleset;
+            private TextureStore? textureStore;
+            private IResourceStore<TextureUpload>? textureSource;
 
             public DivaRulesetIcon(Ruleset ruleset)
             {
@@ -274,9 +277,24 @@ namespace osu.Game.Rulesets.Diva
             }
 
             [BackgroundDependencyLoader]
-            private void load(IRenderer renderer)
+            private void load(TextureStore textures, GameHost host)
             {
-                Texture = new TextureStore(renderer, new TextureLoaderStore(ruleset.CreateResourceStore()), false).Get("Textures/diva");
+                textureStore = textures;
+                textureSource = host.CreateTextureLoaderStore(ruleset.CreateResourceStore());
+                textures.AddTextureSource(textureSource);
+                Texture = textures.Get("Textures/diva");
+            }
+
+            protected override void Dispose(bool isDisposing)
+            {
+                base.Dispose(isDisposing);
+
+                if (!isDisposing || textureSource == null)
+                    return;
+
+                textureStore?.RemoveTextureStore(textureSource);
+                textureSource.Dispose();
+                textureSource = null;
             }
         }
     }
