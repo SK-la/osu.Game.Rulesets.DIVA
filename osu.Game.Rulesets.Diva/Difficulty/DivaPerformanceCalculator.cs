@@ -4,6 +4,7 @@
 using System;
 using System.Collections.Generic;
 using osu.Game.Rulesets.Difficulty;
+using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Scoring;
 using osu.Game.Scoring;
 
@@ -30,9 +31,13 @@ namespace osu.Game.Rulesets.Diva.Difficulty
         {
         }
 
-        protected override PerformanceAttributes CreatePerformanceAttributes(ScoreInfo score, DifficultyAttributes attributes)
+#if DIVA_EZ2LAZER
+        protected override PerformanceAttributes CreatePerformanceAttributes(IScoreInfo score, Mod[] mods, DifficultyAttributes attributes)
+#else
+        protected override PerformanceAttributes CreatePerformanceAttributes(IScoreInfo score, Mod[] mods, DifficultyAttributes attributes)
+#endif
         {
-            if (!score.Passed)
+            if (score is ScoreInfo scoreInfo && !scoreInfo.Passed)
                 return new PerformanceAttributes();
 
             double starRating = Math.Max(attributes.StarRating, 0);
@@ -71,7 +76,7 @@ namespace osu.Game.Rulesets.Diva.Difficulty
             return new PerformanceAttributes { Total = total };
         }
 
-        private static double computeJudgementQuality(ScoreInfo score)
+        private static double computeJudgementQuality(IScoreInfo score)
         {
             int perfect = get(score.Statistics, HitResult.Perfect);
             int great = get(score.Statistics, HitResult.Great);
